@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Happy Birthday, Harshuraani 🎀❤️</title>
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:#fdf4f8;
+  color:#3d2040;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+button{cursor:pointer;border:none;outline:none;background:none;font-family:inherit}
+input{font-family:inherit}
+
+/* ── COLOUR PALETTE ───────────────────────────────────────── */
+:root{
+  --pink:#f472b6;
+  --pink-light:#fce7f3;
+  --pink-soft:#fbcfe8;
+  --blush:#fda4af;
+  --rose:#e11d48;
+  --lavender:#c4b5fd;
+  --lavender-light:#ede9fe;
+  --lavender-soft:#ddd6fe;
+  --purple:#7c3aed;
+  --purple-soft:#8b5cf6;
+  --cream:#fff8f0;
+  --cream2:#fef3c7;
+  --white:#ffffff;
+  --text-dark:#2d1b35;
+  --text-mid:#5b3d6e;
+  --text-light:#8b6fab;
+  --gold:#f59e0b;
+  --gold-light:#fef3c7;
+}
+
+/* ── SCREENS ──────────────────────────────────────────────── */
+.screen{
+  display:none;
+  min-height:100vh;
+  width:100%;
+  position:relative;
+  overflow-x:hidden;
+}
+.screen.active{display:block}
+
+/* ── PARTICLES / CONFETTI ─────────────────────────────────── */
+#particles-canvas{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:999;
+}
+
+/* ── FLOATING BG SHAPES ───────────────────────────────────── */
+.bg-blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(40px);
+  pointer-events:none;
+  z-index:0;
+  opacity:.35;
+}
+
+/* ── GLASS CARD ───────────────────────────────────────────── */
+.glass{
+  background:rgba(255,255,255,.65);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1.5px solid rgba(255,255,255,.8);
+  border-radius:20px;
+  box-shadow:0 8px 32px rgba(196,181,253,.25), 0 2px 8px rgba(0,0,0,.06);
+}
+
+/* ── BUTTON STYLES ────────────────────────────────────────── */
+.btn-main{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:16px 36px;
+  border-radius:50px;
+  font-size:1.1rem;
+  font-weight:700;
+  letter-spacing:.5px;
+  background:linear-gradient(135deg,#f472b6,#a855f7);
+  color:#fff;
+  box-shadow:0 4px 20px rgba(244,114,182,.45);
+  transition:transform .18s,box-shadow .18s;
+  min-height:54px;
+  min-width:160px;
+}
+.btn-main:active{transform:scale(.95);box-shadow:0 2px 8px rgba(244,114,182,.3)}
+.btn-sm{
+  padding:10px 22px;
+  font-size:.9rem;
+  font-weight:600;
+  border-radius:40px;
+  background:linear-gradient(135deg,#f472b6,#a855f7);
+  color:#fff;
+  box-shadow:0 3px 12px rgba(168,85,247,.3);
+  transition:transform .15s;
+  min-height:40px;
+}
+.btn-sm:active{transform:scale(.93)}
+
+/* ── ANIMATIONS ───────────────────────────────────────────── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+@keyframes popIn{
+  0%{opacity:0;transform:scale(.7)}
+  70%{transform:scale(1.06)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes floatHeart{
+  0%{transform:translateY(0) scale(1);opacity:1}
+  100%{transform:translateY(-80px) scale(.5);opacity:0}
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}50%{transform:scale(1.07)}
+}
+@keyframes shimmer{
+  0%{background-position:200% center}
+  100%{background-position:-200% center}
+}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes blobFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-18px) scale(1.04)}
+}
+@keyframes barFill{from{width:0}to{width:var(--target)}}
+@keyframes glowPulse{
+  0%,100%{box-shadow:0 0 10px rgba(244,114,182,.4)}
+  50%{box-shadow:0 0 28px rgba(244,114,182,.8),0 0 50px rgba(168,85,247,.3)}
+}
+@keyframes starTwinkle{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.4;transform:scale(.7)}
+}
+@keyframes slideDown{
+  from{opacity:0;transform:translateY(-20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes bounceIn{
+  0%{transform:scale(0);opacity:0}
+  50%{transform:scale(1.15);opacity:1}
+  70%{transform:scale(.95)}
+  100%{transform:scale(1)}
+}
+
+.anim-fade-up{animation:fadeUp .55s ease forwards}
+.anim-fade-in{animation:fadeIn .5s ease forwards}
+.anim-pop{animation:popIn .45s ease forwards}
+.anim-pulse{animation:pulse 2s infinite}
+
+/* ── SCREEN 1: OPENING ────────────────────────────────────── */
+#screen-opening{
+  background:linear-gradient(160deg,#fce7f3 0%,#ede9fe 40%,#fdf4f8 80%,#fce7f3 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:32px 24px;
+  text-align:center;
+}
+#screen-opening .bg-blob:nth-child(1){
+  width:260px;height:260px;
+  background:#f9a8d4;
+  top:-60px;left:-60px;
+  animation:blobFloat 6s ease-in-out infinite;
+}
+#screen-opening .bg-blob:nth-child(2){
+  width:200px;height:200px;
+  background:#c4b5fd;
+  bottom:40px;right:-40px;
+  animation:blobFloat 7s ease-in-out infinite reverse;
+}
+#screen-opening .bg-blob:nth-child(3){
+  width:150px;height:150px;
+  background:#fda4af;
+  top:40%;right:-30px;
+  animation:blobFloat 5s ease-in-out infinite;
+}
+.opening-crown{
+  font-size:3.5rem;
+  animation:pulse 2.5s infinite;
+  display:block;
+  margin-bottom:8px;
+}
+.opening-title{
+  font-size:clamp(1.7rem,7vw,2.8rem);
+  font-weight:800;
+  background:linear-gradient(135deg,#db2777,#9333ea,#db2777);
+  background-size:300% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 4s linear infinite;
+  line-height:1.2;
+  margin-bottom:12px;
+}
+.opening-sub{
+  font-size:1rem;
+  color:var(--text-mid);
+  font-style:italic;
+  margin-bottom:40px;
+  opacity:.85;
+}
+.warning-box{
+  background:rgba(255,255,255,.7);
+  border:1.5px solid rgba(244,114,182,.4);
+  border-radius:14px;
+  padding:12px 20px;
+  font-size:.82rem;
+  color:var(--text-mid);
+  margin-top:24px;
+  max-width:320px;
+  line-height:1.5;
+}
+
+/* ── SCREEN 2: REVEAL ─────────────────────────────────────── */
+#screen-reveal{
+  background:linear-gradient(160deg,#1a0626 0%,#2d0d4a 40%,#1a0a30 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:32px 24px;
+  text-align:center;
+  color:#fff;
+}
+.reveal-step{
+  opacity:0;
+  font-size:1.3rem;
+  font-weight:600;
+  letter-spacing:2px;
+  color:#c4b5fd;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.reveal-main{
+  opacity:0;
+  font-size:clamp(2rem,9vw,3.5rem);
+  font-weight:900;
+  background:linear-gradient(135deg,#f9a8d4,#c4b5fd,#fda4af);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1.15;
+}
+.reveal-emoji{font-size:4rem;opacity:0;display:block;margin:12px 0}
+.stars-bg{
+  position:absolute;
+  top:0;left:0;width:100%;height:100%;
+  pointer-events:none;
+}
+
+/* ── SCREEN 3: MENU ───────────────────────────────────────── */
+#screen-menu{
+  background:linear-gradient(160deg,#fce7f3 0%,#ede9fe 50%,#fdf4f8 100%);
+  padding:32px 20px 48px;
+  min-height:100vh;
+}
+.menu-title-wrap{text-align:center;margin-bottom:28px;padding-top:8px}
+.menu-title{
+  font-size:clamp(1.3rem,5vw,1.9rem);
+  font-weight:800;
+  background:linear-gradient(135deg,#db2777,#9333ea);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.menu-subtitle{
+  font-size:.85rem;
+  color:var(--text-light);
+  margin-top:4px;
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  max-width:420px;
+  margin:0 auto;
+}
+.menu-card{
+  background:rgba(255,255,255,.75);
+  border:1.5px solid rgba(255,255,255,.9);
+  border-radius:20px;
+  padding:18px 14px;
+  text-align:center;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 16px rgba(196,181,253,.2);
+  position:relative;
+  overflow:hidden;
+}
+.menu-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:3px;
+  border-radius:20px 20px 0 0;
+}
+.menu-card.pink::before{background:linear-gradient(90deg,#f472b6,#fb7185)}
+.menu-card.purple::before{background:linear-gradient(90deg,#a855f7,#8b5cf6)}
+.menu-card.gold::before{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.menu-card.teal::before{background:linear-gradient(90deg,#14b8a6,#06b6d4)}
+.menu-card:active{transform:scale(.94);box-shadow:0 2px 8px rgba(196,181,253,.15)}
+.menu-card-emoji{font-size:2rem;display:block;margin-bottom:8px}
+.menu-card-title{
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--text-dark);
+  line-height:1.3;
+}
+
+/* ── CONTENT SECTIONS ─────────────────────────────────────── */
+.section-wrap{
+  background:linear-gradient(160deg,#fce7f3 0%,#ede9fe 50%,#fdf4f8 100%);
+  min-height:100vh;
+  padding:0 0 60px 0;
+}
+.section-header{
+  padding:28px 20px 20px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  background:rgba(253,244,248,.92);
+  backdrop-filter:blur(10px);
+  z-index:10;
+  border-bottom:1px solid rgba(244,114,182,.15);
+}
+.back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:.85rem;
+  font-weight:600;
+  color:var(--purple-soft);
+  padding:6px 14px 6px 8px;
+  border-radius:30px;
+  background:rgba(196,181,253,.2);
+  margin-bottom:12px;
+  transition:background .2s;
+}
+.back-btn:active{background:rgba(196,181,253,.4)}
+.section-title{
+  font-size:clamp(1.3rem,5vw,1.8rem);
+  font-weight:800;
+  background:linear-gradient(135deg,#db2777,#9333ea);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.section-content{padding:20px}
+
+/* ── SPECIAL CARDS ────────────────────────────────────────── */
+.special-card{
+  background:rgba(255,255,255,.72);
+  border:1.5px solid rgba(255,255,255,.9);
+  border-radius:18px;
+  padding:18px 20px;
+  margin-bottom:16px;
+  box-shadow:0 4px 16px rgba(244,114,182,.12);
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  position:relative;
+  overflow:hidden;
+}
+.special-card:active,.special-card.open{
+  transform:scale(.98);
+  box-shadow:0 8px 28px rgba(244,114,182,.2);
+}
+.special-card-front{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.special-card-icon{
+  width:48px;height:48px;
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;
+  flex-shrink:0;
+}
+.ic-pink{background:linear-gradient(135deg,#fce7f3,#fbcfe8)}
+.ic-purple{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
+.ic-gold{background:linear-gradient(135deg,#fef3c7,#fde68a)}
+.ic-teal{background:linear-gradient(135deg,#ccfbf1,#a7f3d0)}
+.special-card-text h3{
+  font-size:.95rem;
+  font-weight:700;
+  color:var(--text-dark);
+  margin-bottom:2px;
+}
+.special-card-text p{
+  font-size:.82rem;
+  color:var(--text-light);
+  line-height:1.4;
+}
+.special-card-reveal{
+  display:none;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid rgba(244,114,182,.2);
+  font-size:.9rem;
+  color:var(--text-mid);
+  line-height:1.6;
+  animation:fadeIn .35s ease;
+}
+.special-card.open .special-card-reveal{display:block}
+
+/* ── HALL OF FAME ─────────────────────────────────────────── */
+.hof-card{
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:14px;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .2s;
+}
+.hof-card:active{transform:scale(.97)}
+.hof-pink{background:linear-gradient(135deg,#fce7f3,#fbcfe8);border:1.5px solid rgba(244,114,182,.3)}
+.hof-purple{background:linear-gradient(135deg,#ede9fe,#ddd6fe);border:1.5px solid rgba(196,181,253,.4)}
+.hof-gold{background:linear-gradient(135deg,#fef3c7,#fde68a);border:1.5px solid rgba(245,158,11,.3)}
+.hof-teal{background:linear-gradient(135deg,#ccfbf1,#a7f3d0);border:1.5px solid rgba(20,184,166,.3)}
+.hof-card h3{
+  font-size:.95rem;
+  font-weight:800;
+  color:var(--text-dark);
+  margin-bottom:6px;
+  display:flex;align-items:center;gap:8px;
+}
+.hof-badge{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:20px;
+  font-size:.65rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  background:rgba(255,255,255,.6);
+  color:var(--text-mid);
+}
+.hof-card p{font-size:.85rem;color:var(--text-mid);line-height:1.5}
+
+/* ── STAT BARS ────────────────────────────────────────────── */
+.stat-section{
+  background:rgba(255,255,255,.6);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:14px;
+  border:1.5px solid rgba(196,181,253,.3);
+}
+.stat-section h3{
+  font-size:1rem;
+  font-weight:800;
+  color:var(--text-dark);
+  margin-bottom:16px;
+  text-align:center;
+}
+.stat-item{margin-bottom:14px}
+.stat-label{
+  display:flex;justify-content:space-between;
+  font-size:.82rem;font-weight:600;
+  color:var(--text-mid);
+  margin-bottom:6px;
+}
+.stat-bar-bg{
+  height:10px;
+  background:rgba(196,181,253,.25);
+  border-radius:10px;
+  overflow:hidden;
+}
+.stat-bar{
+  height:100%;
+  border-radius:10px;
+  width:0;
+  transition:width 1.2s cubic-bezier(.16,1,.3,1);
+}
+.bar-pink{background:linear-gradient(90deg,#f472b6,#fb7185)}
+.bar-purple{background:linear-gradient(90deg,#a855f7,#8b5cf6)}
+.bar-gold{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.stat-special{
+  text-align:center;
+  padding:14px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#fce7f3,#ede9fe);
+  font-size:.9rem;
+  font-weight:700;
+  color:var(--text-dark);
+  margin-top:8px;
+}
+
+/* ── QUIZ ─────────────────────────────────────────────────── */
+.quiz-progress{
+  height:6px;
+  background:rgba(196,181,253,.25);
+  border-radius:10px;
+  margin-bottom:20px;
+  overflow:hidden;
+}
+.quiz-progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,#f472b6,#a855f7);
+  border-radius:10px;
+  transition:width .5s ease;
+}
+.quiz-q{
+  background:rgba(255,255,255,.75);
+  border-radius:18px;
+  padding:22px 18px;
+  margin-bottom:14px;
+  border:1.5px solid rgba(255,255,255,.9);
+  box-shadow:0 4px 16px rgba(196,181,253,.15);
+}
+.quiz-q-num{
+  font-size:.75rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--lavender);
+  margin-bottom:8px;
+}
+.quiz-q-text{
+  font-size:.95rem;
+  font-weight:700;
+  color:var(--text-dark);
+  line-height:1.5;
+  margin-bottom:16px;
+}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{
+  padding:13px 16px;
+  border-radius:14px;
+  background:rgba(255,255,255,.8);
+  border:1.5px solid rgba(196,181,253,.3);
+  font-size:.88rem;
+  font-weight:500;
+  color:var(--text-dark);
+  text-align:left;
+  cursor:pointer;
+  transition:all .2s;
+}
+.quiz-opt:active{transform:scale(.97)}
+.quiz-opt.correct{
+  background:linear-gradient(135deg,#d1fae5,#a7f3d0);
+  border-color:#10b981;
+  color:#065f46;
+  font-weight:700;
+}
+.quiz-opt.wrong{
+  background:linear-gradient(135deg,#fee2e2,#fecaca);
+  border-color:#f87171;
+  color:#991b1b;
+}
+.quiz-opt.disabled{pointer-events:none}
+.quiz-feedback{
+  display:none;
+  margin-top:12px;
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:.85rem;
+  font-weight:600;
+  animation:slideDown .3s ease;
+}
+.quiz-feedback.show{display:block}
+.fb-correct{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#065f46}
+.fb-wrong{background:linear-gradient(135deg,#fee2e2,#fecaca);color:#991b1b}
+.quiz-nav{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:14px;
+}
+.quiz-result{
+  text-align:center;
+  padding:28px 20px;
+  background:rgba(255,255,255,.75);
+  border-radius:20px;
+  border:1.5px solid rgba(255,255,255,.9);
+  box-shadow:0 8px 30px rgba(244,114,182,.2);
+  animation:popIn .5s ease;
+}
+.quiz-result-emoji{font-size:4rem;display:block;margin-bottom:12px}
+.quiz-result-score{
+  font-size:2.5rem;
+  font-weight:900;
+  background:linear-gradient(135deg,#db2777,#9333ea);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:8px;
+}
+.quiz-result-label{
+  font-size:1.1rem;
+  font-weight:700;
+  color:var(--text-dark);
+  margin-bottom:12px;
+}
+.quiz-result-msg{
+  font-size:.88rem;
+  color:var(--text-mid);
+  line-height:1.6;
+}
+
+/* ── AWARDS ───────────────────────────────────────────────── */
+.award-card{
+  background:rgba(255,255,255,.72);
+  border-radius:20px;
+  padding:20px 18px;
+  margin-bottom:16px;
+  border:1.5px solid rgba(255,255,255,.9);
+  box-shadow:0 4px 16px rgba(196,181,253,.15);
+  cursor:pointer;
+  transition:transform .2s;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+  opacity:0;
+  transform:translateY(20px);
+}
+.award-card.revealed{
+  animation:fadeUp .5s ease forwards;
+}
+.award-card:active{transform:scale(.96)}
+.award-medal{font-size:3rem;margin-bottom:10px}
+.award-title{
+  font-size:.9rem;
+  font-weight:800;
+  color:var(--text-dark);
+  margin-bottom:6px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+.award-desc{font-size:.82rem;color:var(--text-mid);line-height:1.5}
+.award-special{
+  background:linear-gradient(135deg,#fce7f3,#ede9fe);
+  border:2px solid rgba(244,114,182,.5);
+}
+.award-special .award-title{
+  background:linear-gradient(135deg,#db2777,#9333ea);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  font-size:1rem;
+}
+.award-reveal-btn{
+  margin-top:8px;
+  font-size:.82rem;
+  color:var(--purple-soft);
+  font-weight:600;
+  padding:6px 14px;
+  border-radius:20px;
+  background:rgba(196,181,253,.2);
+}
+
+/* ── 3 YEARS ──────────────────────────────────────────────── */
+.years-num{
+  font-size:clamp(4rem,18vw,7rem);
+  font-weight:900;
+  background:linear-gradient(135deg,#f472b6,#a855f7,#f472b6);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  background-size:200% auto;
+  animation:shimmer 5s linear infinite;
+  line-height:1;
+  text-align:center;
+}
+.years-line{
+  opacity:0;
+  font-size:.95rem;
+  color:var(--text-mid);
+  text-align:center;
+  padding:8px 16px;
+  border-radius:12px;
+  background:rgba(255,255,255,.5);
+  margin-bottom:10px;
+  line-height:1.5;
+  font-weight:500;
+}
+.years-still-here{
+  opacity:0;
+  font-size:1.2rem;
+  font-weight:700;
+  text-align:center;
+  color:var(--text-dark);
+  padding:18px;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(252,231,243,.8),rgba(237,233,254,.8));
+  border:1.5px solid rgba(244,114,182,.3);
+  margin:8px 0;
+}
+.years-card{
+  opacity:0;
+  background:rgba(255,255,255,.7);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:14px;
+  border:1.5px solid rgba(255,255,255,.9);
+  box-shadow:0 4px 16px rgba(244,114,182,.12);
+  font-size:.88rem;
+  color:var(--text-mid);
+  line-height:1.7;
+}
+.years-card strong{color:var(--text-dark);font-weight:700}
+
+/* ── MISSIONS ─────────────────────────────────────────────── */
+.mission-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:rgba(255,255,255,.72);
+  border:1.5px solid rgba(255,255,255,.9);
+  margin-bottom:12px;
+  cursor:pointer;
+  transition:all .25s;
+  box-shadow:0 3px 12px rgba(196,181,253,.12);
+}
+.mission-item:active{transform:scale(.97)}
+.mission-check{
+  width:28px;height:28px;
+  border-radius:50%;
+  border:2.5px solid rgba(196,181,253,.6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;
+  flex-shrink:0;
+  transition:all .3s;
+}
+.mission-item.done .mission-check{
+  background:linear-gradient(135deg,#f472b6,#a855f7);
+  border-color:transparent;
+  animation:bounceIn .35s ease;
+}
+.mission-text{
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--text-dark);
+  flex:1;
+  transition:all .25s;
+}
+.mission-item.done .mission-text{
+  text-decoration:line-through;
+  color:var(--text-light);
+}
+.mission-status{
+  text-align:center;
+  padding:20px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fce7f3,#ede9fe);
+  font-size:1rem;
+  font-weight:700;
+  color:var(--text-dark);
+  margin-top:8px;
+  display:none;
+}
+.mission-status.show{display:block;animation:popIn .5s ease}
+
+/* ── UNSAID THINGS ────────────────────────────────────────── */
+.unsaid-card{
+  background:rgba(255,255,255,.72);
+  border-radius:18px;
+  padding:22px 20px;
+  margin-bottom:16px;
+  border:1.5px solid rgba(255,255,255,.9);
+  box-shadow:0 4px 16px rgba(244,114,182,.12);
+  opacity:0;
+  transform:translateY(20px);
+}
+.unsaid-card.visible{animation:fadeUp .55s ease forwards}
+.unsaid-card-icon{font-size:1.8rem;margin-bottom:10px;display:block}
+.unsaid-card h3{
+  font-size:.95rem;
+  font-weight:700;
+  color:var(--text-dark);
+  margin-bottom:8px;
+}
+.unsaid-card p{
+  font-size:.88rem;
+  color:var(--text-mid);
+  line-height:1.7;
+}
+
+/* ── SECRET / FINAL ───────────────────────────────────────── */
+#section-secret{
+  background:linear-gradient(160deg,#0f0621 0%,#1e0a3c 50%,#0f0621 100%);
+  min-height:100vh;
+  padding:0 0 60px 0;
+  color:#fff;
+}
+.secret-header{
+  padding:32px 24px 20px;
+  text-align:center;
+}
+.secret-title{
+  font-size:1rem;
+  color:rgba(196,181,253,.7);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.secret-intro{
+  font-size:1.3rem;
+  font-weight:700;
+  color:#f9a8d4;
+  line-height:1.4;
+}
+.secret-content{padding:20px}
+.secret-para{
+  font-size:.9rem;
+  color:rgba(255,255,255,.82);
+  line-height:1.85;
+  margin-bottom:20px;
+  padding:18px 20px;
+  border-radius:16px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(196,181,253,.2);
+  opacity:0;
+  transform:translateY(18px);
+}
+.secret-para.visible{animation:fadeUp .6s ease forwards}
+.secret-highlight{
+  color:#f9a8d4;
+  font-weight:600;
+}
+
+/* ── FINAL SCREEN ─────────────────────────────────────────── */
+#screen-final{
+  background:linear-gradient(160deg,#fce7f3 0%,#ede9fe 40%,#fdf4f8 80%,#fce7f3 100%);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:40px 24px;
+  text-align:center;
+}
+.final-cake{font-size:5rem;display:block;margin-bottom:16px;animation:pulse 2s infinite}
+.final-title{
+  font-size:clamp(1.6rem,7vw,2.8rem);
+  font-weight:900;
+  background:linear-gradient(135deg,#db2777,#9333ea,#db2777);
+  background-size:300% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 4s linear infinite;
+  line-height:1.2;
+  margin-bottom:28px;
+}
+.final-lines{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-bottom:32px;
+  max-width:300px;
+}
+.final-line{
+  padding:13px 20px;
+  border-radius:50px;
+  font-size:.9rem;
+  font-weight:700;
+  color:var(--text-dark);
+  border:1.5px solid rgba(244,114,182,.3);
+  background:rgba(255,255,255,.7);
+  opacity:0;
+  animation:fadeUp .5s ease forwards;
+}
+.final-line:nth-child(1){animation-delay:.1s}
+.final-line:nth-child(2){animation-delay:.25s}
+.final-line:nth-child(3){animation-delay:.4s}
+.final-line:nth-child(4){animation-delay:.55s}
+.final-line:nth-child(5){animation-delay:.7s}
+.final-line:nth-child(6){animation-delay:.85s}
+.final-closing{
+  font-size:1.05rem;
+  font-weight:700;
+  color:var(--text-mid);
+  line-height:1.5;
+  opacity:0;
+  animation:fadeIn 1s ease 1.2s forwards;
+}
+
+/* ── FLOATING ELEMENTS ────────────────────────────────────── */
+.float-el{
+  position:fixed;
+  pointer-events:none;
+  z-index:200;
+  font-size:1.2rem;
+  animation:floatHeart 1.5s ease forwards;
+}
+
+/* ── SCROLL HINT ──────────────────────────────────────────── */
+.scroll-hint{
+  text-align:center;
+  padding:12px;
+  color:var(--text-light);
+  font-size:.78rem;
+  opacity:.7;
+}
+
+/* ── INNER CHILD SECTION ──────────────────────────────────── */
+.inner-child-hero{
+  text-align:center;
+  padding:32px 20px 24px;
+}
+.ic-big-emoji{font-size:5rem;display:block;margin-bottom:12px;animation:pulse 3s infinite}
+.ic-title{
+  font-size:1.4rem;
+  font-weight:800;
+  background:linear-gradient(135deg,#db2777,#9333ea);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:8px;
+}
+.ic-subtitle{font-size:.9rem;color:var(--text-light);font-style:italic}
+.ic-message{
+  background:rgba(255,255,255,.72);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:14px;
+  border:1.5px solid rgba(255,255,255,.9);
+  box-shadow:0 4px 16px rgba(244,114,182,.12);
+  font-size:.9rem;
+  color:var(--text-mid);
+  line-height:1.7;
+}
+.ic-final{
+  text-align:center;
+  padding:22px 20px;
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(252,231,243,.85),rgba(237,233,254,.85));
+  border:2px solid rgba(244,114,182,.4);
+  font-size:1.05rem;
+  font-weight:700;
+  color:var(--text-dark);
+  line-height:1.5;
+  box-shadow:0 8px 28px rgba(244,114,182,.2);
+}
+
+/* ── HEALTH CARD ──────────────────────────────────────────── */
+.health-card{
+  background:linear-gradient(135deg,rgba(252,231,243,.9),rgba(237,233,254,.9));
+  border-radius:20px;
+  padding:24px 20px;
+  margin-bottom:14px;
+  border:1.5px solid rgba(244,114,182,.35);
+  box-shadow:0 6px 24px rgba(244,114,182,.18);
+  text-align:center;
+}
+.health-card h3{
+  font-size:1rem;
+  font-weight:800;
+  color:var(--text-dark);
+  margin-bottom:12px;
+}
+.health-dots{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;
+  margin-top:12px;
+}
+.health-dot{
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:.82rem;
+  font-weight:600;
+  background:rgba(255,255,255,.7);
+  color:var(--text-mid);
+  border:1px solid rgba(244,114,182,.25);
+}
+
+/* ── SECRET BACK BTN ──────────────────────────────────────── */
+.secret-back{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.85rem;font-weight:600;
+  color:rgba(196,181,253,.8);
+  padding:6px 14px;
+  border-radius:30px;
+  background:rgba(196,181,253,.15);
+  margin-bottom:12px;
+}
+
+/* ── UTILITY ──────────────────────────────────────────────── */
+.mt-4{margin-top:16px}
+.mt-8{margin-top:32px}
+.mb-4{margin-bottom:16px}
+.text-center{text-align:center}
+.emoji-big{font-size:3rem;display:block;text-align:center;margin:12px 0}
+.chip{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:.75rem;
+  font-weight:700;
+  background:rgba(244,114,182,.15);
+  color:var(--pink);
+  border:1px solid rgba(244,114,182,.3);
+  margin:2px;
+}
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(244,114,182,.3),transparent);
+  margin:20px 0;
+}
+.confetti-container{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:1000;
+  overflow:hidden;
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 1 – OPENING
+═══════════════════════════════════════════════════════════ -->
+<div id="screen-opening" class="screen active">
+  <div class="bg-blob"></div>
+  <div class="bg-blob"></div>
+  <div class="bg-blob"></div>
+  <div style="position:relative;z-index:1;width:100%;max-width:380px">
+    <span class="opening-crown">👑</span>
+    <h1 class="opening-title">WELCOME,<br>HARSHURAANI 🎀</h1>
+    <p class="opening-sub">A little something made especially for you...</p>
+    <button class="btn-main anim-pulse" data-action="enter" style="margin-bottom:12px">
+      ENTER ❤️
+    </button>
+    <div class="warning-box">
+      ⚠️ <strong>Warning:</strong> Excessive laughing, blushing and emotional damage may occur. 😂
+    </div>
+    <!-- Stars decoration -->
+    <div style="position:absolute;top:10px;right:10px;font-size:1.2rem;animation:starTwinkle 2s infinite">✨</div>
+    <div style="position:absolute;top:30%;left:5px;font-size:1rem;animation:starTwinkle 2.5s infinite .5s">💫</div>
+    <div style="position:absolute;bottom:20%;right:8px;font-size:1.1rem;animation:starTwinkle 1.8s infinite 1s">⭐</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 2 – BIRTHDAY REVEAL
+═══════════════════════════════════════════════════════════ -->
+<div id="screen-reveal" class="screen">
+  <!-- Stars in background -->
+  <svg class="stars-bg" viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="100" r="1.5" fill="#c4b5fd" opacity=".6"/>
+    <circle cx="350" cy="150" r="1" fill="#f9a8d4" opacity=".5"/>
+    <circle cx="100" cy="250" r="2" fill="#fda4af" opacity=".4"/>
+    <circle cx="320" cy="300" r="1.5" fill="#c4b5fd" opacity=".6"/>
+    <circle cx="200" cy="50" r="1" fill="#f9a8d4" opacity=".7"/>
+    <circle cx="30" cy="400" r="2" fill="#c4b5fd" opacity=".4"/>
+    <circle cx="380" cy="450" r="1.5" fill="#fda4af" opacity=".5"/>
+    <circle cx="150" cy="600" r="1" fill="#f9a8d4" opacity=".6"/>
+    <circle cx="280" cy="700" r="2" fill="#c4b5fd" opacity=".4"/>
+    <circle cx="60" cy="700" r="1.5" fill="#fda4af" opacity=".5"/>
+  </svg>
+  <div id="reveal-wait" class="reveal-step">WAIT...</div>
+  <div id="reveal-know" class="reveal-step" style="animation-delay:.5s">THERE'S SOMETHING YOU SHOULD KNOW...</div>
+  <span id="reveal-emoji-1" class="reveal-emoji">🎂</span>
+  <div id="reveal-main" class="reveal-main">HAPPY BIRTHDAY,<br>HARSHUU!</div>
+  <span id="reveal-emoji-2" class="reveal-emoji">❤️</span>
+  <div id="reveal-continue" style="opacity:0;margin-top:32px">
+    <button class="btn-main" data-action="go-menu">Let's Go! 🎉</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 3 – MAIN MENU
+═══════════════════════════════════════════════════════════ -->
+<div id="screen-menu" class="screen">
+  <div class="menu-title-wrap">
+    <div class="menu-title">THE HARSHURAANI EXPERIENCE 🎀</div>
+    <div class="menu-subtitle">Tap a card to explore ✨</div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card pink" data-action="show-section" data-arg="special">
+      <span class="menu-card-emoji">❤️</span>
+      <div class="menu-card-title">WHY YOU'RE SPECIAL</div>
+    </div>
+    <div class="menu-card purple" data-action="show-section" data-arg="hof">
+      <span class="menu-card-emoji">😂</span>
+      <div class="menu-card-title">HALL OF FAME</div>
+    </div>
+    <div class="menu-card gold" data-action="show-section" data-arg="quiz">
+      <span class="menu-card-emoji">🎮</span>
+      <div class="menu-card-title">DO YOU KNOW HARSHUU?</div>
+    </div>
+    <div class="menu-card teal" data-action="show-section" data-arg="awards">
+      <span class="menu-card-emoji">🏆</span>
+      <div class="menu-card-title">HARSHURAANI AWARDS</div>
+    </div>
+    <div class="menu-card purple" data-action="show-section" data-arg="missions">
+      <span class="menu-card-emoji">🎯</span>
+      <div class="menu-card-title">NEXT-YEAR MISSIONS</div>
+    </div>
+    <div class="menu-card pink" data-action="show-section" data-arg="years">
+      <span class="menu-card-emoji">🫶</span>
+      <div class="menu-card-title">3 YEARS &amp; COUNTING</div>
+    </div>
+    <div class="menu-card gold" data-action="show-section" data-arg="unsaid">
+      <span class="menu-card-emoji">💌</span>
+      <div class="menu-card-title">THINGS I DON'T SAY</div>
+    </div>
+    <div class="menu-card teal" data-action="show-section" data-arg="innerchild">
+      <span class="menu-card-emoji">🎀</span>
+      <div class="menu-card-title">INNER CHILD</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:18px">
+    <button class="btn-main" data-action="show-section" data-arg="secret" style="background:linear-gradient(135deg,#1a0626,#2d0d4a);box-shadow:0 4px 20px rgba(0,0,0,.4)">
+      🔐 ONE LAST THING...
+    </button>
+  </div>
+  <div class="scroll-hint" style="margin-top:12px">Scroll down if needed 👆</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION: WHY YOU'RE SPECIAL
+═══════════════════════════════════════════════════════════ -->
+<div id="section-special" class="screen">
+  <div class="section-header">
+    <button class="back-btn" data-action="back-to-menu">← Back</button>
+    <div class="section-title">Why You're Special ❤️</div>
+    <div style="font-size:.8rem;color:var(--text-light);margin-top:4px">Tap each card to read ✨</div>
+  </div>
+  <div class="section-content">
+    <!-- Card 1 -->
+    <div class="special-card glass" data-action="toggle-card">
+      <div class="special-card-front">
+        <div class="special-card-icon ic-pink">😊</div>
+        <div class="special-card-text">
+          <h3>❤️ THE SMILE</h3>
+          <p>Tap to read...</p>
+        </div>
+      </div>
+      <div class="special-card-reveal">
+        Your smile is genuinely one of the cutest things about you. Like — actually. It's the kind of smile that makes you forget what you were even worried about. Very unfair, honestly. 😊❤️
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="special-card glass" data-action="toggle-card">
+      <div class="special-card-front">
+        <div class="special-card-icon ic-purple">🎀</div>
+        <div class="special-card-text">
+          <h3>🎀 THE VOICE</h3>
+          <p>Tap to read...</p>
+        </div>
+      </div>
+      <div class="special-card-reveal">
+        Officially one of the cutest voices ever. And that "mithhi boli" of yours? Completely unfair advantage in every conversation. How do you even do that? 🎀
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="special-card glass" data-action="toggle-card">
+      <div class="special-card-front">
+        <div class="special-card-icon ic-pink">🫶</div>
+        <div class="special-card-text">
+          <h3>🫶 THE HEART</h3>
+          <p>Tap to read...</p>
+        </div>
+      </div>
+      <div class="special-card-reveal">
+        Your caring and emotional side is something genuinely special. You feel things deeply and that's not a weakness — that's one of the most beautiful things about you. 🫶
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="special-card glass" data-action="toggle-card">
+      <div class="special-card-front">
+        <div class="special-card-icon ic-gold">✨</div>
+        <div class="special-card-text">
+          <h3>✨ THE EFFORTS</h3>
+          <p>Tap to read...</p>
+        </div>
+      </div>
+      <div class="special-card-reveal">
+        Every small effort you've ever made? Noticed. Remembered. Appreciated. You don't always realise how much your little things matter, but they do. Every single one. ✨
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="special-card glass" data-action="toggle-card">
+      <div class="special-card-front">
+        <div class="special-card-icon ic-teal">🌸</div>
+        <div class="special-card-text">
+          <h3>🌸 THE BEHAVIOUR</h3>
+          <p>Tap to read...</p>
+        </div>
+      </div>
+      <div class="special-card-reveal">
+        Your behaviour and sanskar are genuinely appreciated. In a world where not everyone is thoughtful — you are. And that actually says a lot. 🌸
+      </div>
+    </div>
+    <!-- Card 6 -->
+    <div class="special-card glass" data-action="toggle-card">
+      <div class="special-card-front">
+        <div class="special-card-icon ic-pink">🍫</div>
+        <div class="special-card-text">
+          <h3>🍫 THE CHOCOLATES</h3>
+          <p>Tap to read... 😂</p>
+        </div>
+      </div>
+      <div class="special-card-reveal">
+        A truly iconic and important contribution to this friendship. Remembered. Cherished. Shall never be forgotten. Your chocolates deserve their own award honestly. 😂🍫❤️
+      </div>
+    </div>
+    <!-- Card 7 -->
+    <div class="special-card glass" data-action="toggle-card">
+      <div class="special-card-front">
+        <div class="special-card-icon ic-purple">💎</div>
+        <div class="special-card-text">
+          <h3>💎 THE WHOLE PACKAGE</h3>
+          <p>Tap to read...</p>
+        </div>
+      </div>
+      <div class="special-card-reveal">
+        Cute. Beautiful. Emotional. Caring. Funny without even trying. Mithhi boli. Small efforts that mean everything. You're genuinely one of a kind, Harshuu. Don't let anyone tell you otherwise. ❤️🎀
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION: HALL OF FAME
+═══════════════════════════════════════════════════════════ -->
+<div id="section-hof" class="screen">
+  <div class="section-header">
+    <button class="back-btn" data-action="back-to-menu">← Back</button>
+    <div class="section-title">Hall of Fame 😂</div>
+    <div style="font-size:.8rem;color:var(--text-light);margin-top:4px">Official records. Very official. 😂</div>
+  </div>
+  <div class="section-content">
+
+    <div class="hof-card hof-pink">
+      <h3>🛌 SUSTI QUEEN <span class="hof-badge">LIFETIME TITLE</span></h3>
+      <p>Officially recognised as the reigning, undisputed monarch of susti. Scientists studying her resting patterns have concluded that even sleep takes rest around her. A true pioneer. A legend. An inspiration to lazy souls everywhere. 👑🛌</p>
+    </div>
+
+    <div class="hof-card hof-purple">
+      <h3>😴 DIRECTOR OF NINI DEPARTMENT <span class="hof-badge">GOV. CERTIFIED</span></h3>
+      <p>Famous last words before every conversation ends: <strong>"Nini aa rahi hai."</strong> She has said this so many times it is now a recognized greeting. The Department of Nini Affairs was established in her honour. She is its founder, CEO, and only employee. 😴💤</p>
+    </div>
+
+    <div class="hof-card hof-teal">
+      <h3>🪐 OFFICIAL MARS RESIDENT <span class="hof-badge">INTERGALACTIC</span></h3>
+      <p>After extensive research, it has been confirmed that Harshuu is not entirely from this planet. Her thoughts, reactions and timing of responses suggest she is operating from Mars. Wi-Fi lag explains the delays. We miss her on Earth. 🪐</p>
+    </div>
+
+    <div class="hof-card hof-gold">
+      <h3>🍡 LADOO FACE CERTIFICATION <span class="hof-badge">OFFICIAL</span></h3>
+      <p>Certified by a panel of experts: the cutest, most ladoo-like face in the region. Round. Adorable. Impossible to be annoyed at. The kind of face that makes you forget your entire argument. Science has yet to explain it fully. 🍡😂</p>
+    </div>
+
+    <div class="hof-card hof-pink">
+      <h3>🌶️ TIKHA TASTE × MITHHI BOLI PARADOX <span class="hof-badge">RESEARCH ONGOING</span></h3>
+      <p>The greatest contradiction of our time: a woman with the spiciest food preferences and the sweetest way of talking. Physicists call it impossible. Harshuu calls it Tuesday. 🌶️🎀</p>
+    </div>
+
+    <div class="hof-card hof-purple">
+      <h3>🥟 CHIEF MOMOS OFFICER <span class="hof-badge">C-SUITE</span></h3>
+      <p>Holds the highest possible rank in momos-related operations. Her expertise in momos selection, consumption and appreciation is unmatched. She has eaten more momos than most people have had proper meals. A visionary. 🥟👑</p>
+    </div>
+
+    <div class="hof-card hof-teal">
+      <h3>🇨🇳 THE CHINESE LADKI AWARD <span class="hof-badge">HONORARY</span></h3>
+      <p>An honorary title that requires no further explanation within this friendship. You know why. She knows why. The universe knows why. 😂</p>
+    </div>
+
+    <div class="hof-card hof-gold">
+      <h3>🧮 HEAD OF PAKISTANI MATHS DEPT. <span class="hof-badge">ACADEMIC</span></h3>
+      <p>A prestigious academic institution established entirely around her. Research areas include: creative number interpretation, unique arithmetic logic, and answers that somehow always come out different from everyone else. Nobel Prize pending. 🧮😂</p>
+    </div>
+
+    <div class="hof-card hof-pink">
+      <h3>😂 PROFESSIONAL CONFUSION CREATOR <span class="hof-badge">EXPERT LEVEL</span></h3>
+      <p>Sabko confusion mein daalna — allowed. Encouraged even. But khudki life ki confusion ko kachre ke dibbe mein daal dena. Immediately. No exceptions. This is not a request. 😂🗑️</p>
+    </div>
+
+    <div class="hof-card hof-purple">
+      <h3>👵 BUDDHI AUNTY WARNING ISSUED <span class="hof-badge">ANNUAL</span></h3>
+      <p>Congratulations on officially becoming one year older! 🎉 Please take care of your hair. Because if certain things continue, we may have to start calling you Buddhi Aunty much sooner than planned. This warning is issued with full love and zero apology. 😂👵</p>
+    </div>
+
+    <!-- STAT BARS -->
+    <div class="stat-section" id="stat-section">
+      <h3>📊 OFFICIAL HARSHURAANI STATISTICS</h3>
+      <div id="stats-list">
+        <div class="stat-item">
+          <div class="stat-label"><span>SUSTI LEVEL</span><span id="s1-val">0%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar bar-pink" id="s1" style="--target:99.9%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>NINI FREQUENCY</span><span id="s2-val">0%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar bar-purple" id="s2" style="--target:98.7%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>MOMOS AFFINITY</span><span id="s3-val">0%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar bar-gold" id="s3" style="--target:100%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>TIKHA TASTE</span><span id="s4-val">0%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar bar-pink" id="s4" style="--target:97%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>MARS RESIDENCY</span><span id="s5-val">0%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar bar-purple" id="s5" style="--target:100%"></div></div>
+        </div>
+      </div>
+      <div class="stat-special">CUTENESS LEVEL — ERROR: VALUE Too High ❤️😂</div>
+      <div class="stat-special" style="margin-top:8px">CONFUSION CREATION — MAXIMUM 😂</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION: QUIZ
+═══════════════════════════════════════════════════════════ -->
+<div id="section-quiz" class="screen">
+  <div class="section-header">
+    <button class="back-btn" data-action="back-to-menu">← Back</button>
+    <div class="section-title">Do You Know Harshuu? 🎮</div>
+  </div>
+  <div class="section-content">
+    <div class="quiz-progress">
+      <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+    </div>
+    <div id="quiz-area"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION: AWARDS
+═══════════════════════════════════════════════════════════ -->
+<div id="section-awards" class="screen">
+  <div class="section-header">
+    <button class="back-btn" data-action="back-to-menu">← Back</button>
+    <div class="section-title">Harshuraani Awards 🏆</div>
+    <div style="font-size:.8rem;color:var(--text-light);margin-top:4px">An official ceremony. Very prestigious. 😂</div>
+  </div>
+  <div class="section-content">
+    <div id="awards-list"></div>
+    <div id="reveal-all-btn" style="text-align:center;margin-top:8px">
+      <button class="btn-main" data-action="reveal-all-awards">Reveal All 🏆</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION: 3 YEARS
+═══════════════════════════════════════════════════════════ -->
+<div id="section-years" class="screen">
+  <div class="section-header">
+    <button class="back-btn" data-action="back-to-menu">← Back</button>
+    <div class="section-title">3 Years & Counting 🫶</div>
+  </div>
+  <div class="section-content">
+    <div class="text-center" style="margin-bottom:24px">
+      <div class="years-num">3</div>
+      <div style="font-size:1.1rem;font-weight:700;color:var(--text-mid);margin-top:4px">YEARS. ❤️</div>
+    </div>
+    <div id="years-lines-container">
+      <div class="years-line">3 years of conversations. 💬</div>
+      <div class="years-line">3 years of laughter. 😂</div>
+      <div class="years-line">3 years of arguments and complete nonsense. 😂</div>
+      <div class="years-line">3 years of growing and changing. 🌱</div>
+      <div class="years-line">3 years of countless little moments. ✨</div>
+      <div class="years-still-here">"And somehow, we're still here." 🫶</div>
+    </div>
+    <div class="divider"></div>
+    <div id="years-cards-container">
+      <div class="years-card">
+        <strong>You've changed a lot in these three years. 🌸</strong><br><br>
+        And a lot of that change? It shaped me too. You made sacrifices I know you didn't have to make. You showed up when you didn't have to. You chose to stay when things got difficult.
+      </div>
+      <div class="years-card">
+        You gave me <strong>a lot of love.</strong> Not the loud kind — the quiet, steady kind that you only notice when you look back and realise it was always there. You understood me when I barely understood myself.
+      </div>
+      <div class="years-card">
+        <strong>You helped me become a better person. 🌟</strong><br><br>
+        Not by telling me to. Just by being the way you are. By caring the way you do. By being someone worth being better for.
+      </div>
+      <div class="years-card">
+        <strong>And you never left.</strong> ❤️<br><br>
+        In a world where people come and go easily, you stayed. Your presence became genuinely important. More than you probably know. More than I say enough.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION: MISSIONS
+═══════════════════════════════════════════════════════════ -->
+<div id="section-missions" class="screen">
+  <div class="section-header">
+    <button class="back-btn" data-action="back-to-menu">← Back</button>
+    <div class="section-title">Next-Year Missions 🎯</div>
+    <div style="font-size:.8rem;color:var(--text-light);margin-top:4px">Tap each one to complete it ✅</div>
+  </div>
+  <div class="section-content">
+    <div id="missions-list">
+      <div class="mission-item" data-action="complete-mission">
+        <div class="mission-check"></div>
+        <div class="mission-text">Take care of your health ❤️</div>
+      </div>
+      <div class="mission-item" data-action="complete-mission">
+        <div class="mission-check"></div>
+        <div class="mission-text">Become healthier and stronger 💪</div>
+      </div>
+      <div class="mission-item" data-action="complete-mission">
+        <div class="mission-check"></div>
+        <div class="mission-text">Smile more 😊</div>
+      </div>
+      <div class="mission-item" data-action="complete-mission">
+        <div class="mission-check"></div>
+        <div class="mission-text">Stress less ✨</div>
+      </div>
+      <div class="mission-item" data-action="complete-mission">
+        <div class="mission-check"></div>
+        <div class="mission-text">Take care of yourself 🌸</div>
+      </div>
+      <div class="mission-item" data-action="complete-mission">
+        <div class="mission-check"></div>
+        <div class="mission-text">Reduce unnecessary confusion 😂</div>
+      </div>
+      <div class="mission-item" data-action="complete-mission">
+        <div class="mission-check"></div>
+        <div class="mission-text">Reduce legendary susti by at least 3% 😂</div>
+      </div>
+      <div class="mission-item" data-action="complete-mission">
+        <div class="mission-check"></div>
+        <div class="mission-text">Keep chasing your goals 🌟</div>
+      </div>
+      <div class="mission-item" data-action="complete-mission">
+        <div class="mission-check"></div>
+        <div class="mission-text">Keep growing 🌱</div>
+      </div>
+      <div class="mission-item" data-action="complete-mission">
+        <div class="mission-check"></div>
+        <div class="mission-text">Never lose your inner child 🎀</div>
+      </div>
+    </div>
+    <div class="mission-status" id="mission-status">
+      MISSION STATUS: ACCEPTED 🎯<br>
+      <span style="font-size:.82rem;font-weight:500;color:var(--text-mid)">Let's see how many you actually complete. 😂</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION: THINGS I DON'T SAY ENOUGH
+═══════════════════════════════════════════════════════════ -->
+<div id="section-unsaid" class="screen">
+  <div class="section-header">
+    <button class="back-btn" data-action="back-to-menu">← Back</button>
+    <div class="section-title">Things I Don't Say Enough 💌</div>
+  </div>
+  <div class="section-content">
+    <div class="unsaid-card glass">
+      <span class="unsaid-card-icon">🍫</span>
+      <h3>Thank you for the chocolates.</h3>
+      <p>Yes, this is real. They're remembered. They always will be. A small thing that actually meant something every single time. 😂🍫</p>
+    </div>
+    <div class="unsaid-card glass">
+      <span class="unsaid-card-icon">✨</span>
+      <h3>Thank you for every small effort.</h3>
+      <p>The little things you do without thinking — those are actually the ones I remember most. Every message, every time you showed up, every small thing you did. It added up to a lot.</p>
+    </div>
+    <div class="unsaid-card glass">
+      <span class="unsaid-card-icon">🫶</span>
+      <h3>Thank you for every sacrifice.</h3>
+      <p>You gave up things for me. I noticed. I always noticed. And I'm genuinely grateful for every single one of them. Even the ones you thought went unnoticed.</p>
+    </div>
+    <div class="unsaid-card glass">
+      <span class="unsaid-card-icon">❤️</span>
+      <h3>Thank you for every time you stayed.</h3>
+      <p>You never left. That might sound like a small thing, but it isn't. Staying takes something. And you've always stayed. That means everything.</p>
+    </div>
+    <div class="unsaid-card glass">
+      <span class="unsaid-card-icon">🌸</span>
+      <h3>I'm very, very happy you changed so much for me.</h3>
+      <p>These three years — you changed. Grew. Evolved. And a lot of who you became made me a better person too. I'm genuinely happy that happened. More than I've ever properly said.</p>
+    </div>
+    <div class="unsaid-card glass">
+      <span class="unsaid-card-icon">🌟</span>
+      <h3>You helped me become better.</h3>
+      <p>Not by pushing or lecturing — just by being you. By caring. By showing what genuine friendship looks like. I'm a better person because of three years with you. And I'm grateful for that every day.</p>
+    </div>
+    <div class="unsaid-card glass" style="background:linear-gradient(135deg,rgba(252,231,243,.85),rgba(237,233,254,.85))">
+      <span class="unsaid-card-icon">💌</span>
+      <h3>Everything you gave me over three years.</h3>
+      <p>Every bit of love. Every sacrifice. Every late conversation. Every time you cared. Every bit of you that you shared with me. I don't always say it. But I feel it. And I'm genuinely grateful. Always. ❤️🫶</p>
+    </div>
+
+    <div class="health-card">
+      <h3>❤️ One More Thing, Seriously</h3>
+      <p style="font-size:.88rem;color:var(--text-mid);line-height:1.7">
+        Take care of your health this year. Become a strong, healthy version of yourself. Don't ignore yourself. Don't let yourself get unnecessarily sad. Take care of your mind and your heart — they carry a lot.
+      </p>
+      <div class="health-dots">
+        <span class="health-dot">Eat well 🍽️</span>
+        <span class="health-dot">Sleep (yes, more nini) 😴</span>
+        <span class="health-dot">Rest your mind 🧠</span>
+        <span class="health-dot">Be kind to yourself 🫶</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION: INNER CHILD
+═══════════════════════════════════════════════════════════ -->
+<div id="section-innerchild" class="screen">
+  <div class="section-header">
+    <button class="back-btn" data-action="back-to-menu">← Back</button>
+    <div class="section-title">Inner Child 🎀</div>
+  </div>
+  <div class="section-content">
+    <div class="inner-child-hero">
+      <span class="ic-big-emoji">🎀</span>
+      <div class="ic-title">NEVER LOSE THIS PART OF YOU.</div>
+      <div class="ic-subtitle">This one matters. A lot.</div>
+    </div>
+    <div class="ic-message">
+      <strong>Never let the child inside you disappear. 🎀</strong><br><br>
+      Don't become so serious that you forget how to be silly. The world will try very hard to make you grow up completely — don't let it win.
+    </div>
+    <div class="ic-message">
+      Don't lose your laughter. Don't lose your childishness. Don't lose the crazy, chaotic, confusing-everyone Harshuu. 😂❤️<br><br>
+      The person who says "nini aa rahi hai" at the worst possible times, who lives on Mars, who brings momos into every situation — don't lose her.
+    </div>
+    <div class="ic-message">
+      <strong>Don't change yourself just because the world expects you to. 🌟</strong><br><br>
+      Growing up is fine. Becoming serious sometimes is fine. But losing your spark? Not fine. Never fine.
+    </div>
+    <div class="ic-final">
+      "I like you the way you are." 🫶❤️<br>
+      <span style="font-size:.82rem;font-weight:500;color:var(--text-mid);display:block;margin-top:8px">Exactly as you are. Always.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION: SECRET
+═══════════════════════════════════════════════════════════ -->
+<div id="section-secret" class="screen" style="background:linear-gradient(160deg,#0f0621 0%,#1e0a3c 50%,#0f0621 100%)">
+  <div style="padding:28px 20px 16px">
+    <button class="secret-back" data-action="back-to-menu">← Back</button>
+    <div style="text-align:center">
+      <div style="font-size:.85rem;letter-spacing:2px;color:rgba(196,181,253,.65);text-transform:uppercase;margin-bottom:10px">ONE LAST THING...</div>
+      <div style="font-size:1.2rem;font-weight:700;color:#f9a8d4;line-height:1.4">Okay... this one isn't for laughing. ❤️</div>
+    </div>
+  </div>
+  <div style="padding:0 20px 60px">
+    <div class="secret-para" id="sp1">
+      Three years is a long time, Harshuu. A lot happens in three years. People change, drift apart, move on. But you didn't. <span style="color:#f9a8d4;font-weight:600">You stayed.</span> And that's not something I take lightly.
+    </div>
+    <div class="secret-para" id="sp2">
+      You made sacrifices for me that I know weren't easy. You showed up in ways that required effort. You chose this friendship again and again, even when it might have been easier not to. <span style="color:#c4b5fd;font-weight:600">I noticed every single time.</span>
+    </div>
+    <div class="secret-para" id="sp3">
+      You gave me love in the quiet, steady way — not the loud kind, but the kind that actually lasts. You understood me. You helped me grow. You made me a better person, not by telling me to be, but just by being who you are. <span style="color:#fda4af;font-weight:600">That matters more than you know.</span>
+    </div>
+    <div class="secret-para" id="sp4">
+      Your presence has become genuinely important to me. Your smile, your voice, your mithhi boli, your completely chaotic personality, your chocolates, your caring — <span style="color:#f9a8d4;font-weight:600">all of it.</span> Even the susti. Even the "nini aa rahi hai." Even the Mars residency. All of it.
+    </div>
+    <div class="secret-para" id="sp5">
+      This birthday — I want you to take care of yourself. Please. Genuinely. Your health matters. Your happiness matters. Your mind and heart deserve to be looked after. <span style="color:#c4b5fd;font-weight:600">Don't ignore yourself.</span> Don't let yourself become unnecessarily sad. You deserve good things.
+    </div>
+    <div class="secret-para" id="sp6">
+      I hope this year brings you health. Real, proper health. And happiness. And success in everything you're chasing. I hope you keep your inner child alive — that silly, chaotic, crazy Harshuu that makes everything better. <span style="color:#fda4af;font-weight:600">Never lose that.</span>
+    </div>
+    <div class="secret-para" id="sp7" style="background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.3);font-size:.92rem">
+      I'm grateful for three years of you. For every moment, every effort, every sacrifice, every bit of love you gave me. You made these years genuinely better. <span style="color:#f9a8d4;font-weight:600">Thank you.</span> For everything. For staying. For being exactly who you are. ❤️🫶
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <button class="btn-main" data-action="show-final" style="background:linear-gradient(135deg,#f472b6,#a855f7)">
+        One More Thing... 🎂
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN: FINAL
+═══════════════════════════════════════════════════════════ -->
+<div id="screen-final" class="screen">
+  <div style="position:relative;z-index:1;width:100%;max-width:380px">
+    <span class="final-cake">🎂</span>
+    <div class="final-title">HAPPY BIRTHDAY,<br>HARSHURAANI! ❤️</div>
+    <div class="final-lines">
+      <div class="final-line">Stay happy. 😊</div>
+      <div class="final-line">Stay healthy. 💚</div>
+      <div class="final-line">Stay strong. 💪</div>
+      <div class="final-line">Stay crazy. 😂</div>
+      <div class="final-line">Stay cute. 🎀</div>
+      <div class="final-line">Stay YOU. ❤️</div>
+    </div>
+    <div class="final-closing">
+      "Have the most amazing year ahead." ✨<br>
+      <span style="font-size:.85rem;opacity:.7;display:block;margin-top:8px">With love 🫶</span>
+    </div>
+  </div>
+  <div class="bg-blob" style="width:240px;height:240px;background:#f9a8d4;top:-50px;left:-50px;animation:blobFloat 6s ease-in-out infinite"></div>
+  <div class="bg-blob" style="width:180px;height:180px;background:#c4b5fd;bottom:30px;right:-30px;animation:blobFloat 7s ease-in-out infinite reverse"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DELEGATED CLICK HANDLING (replaces inline onclick for robustness)
+// ══════════════════════════════════════════════════════════════
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const action = el.dataset.action;
+  switch(action){
+    case 'enter': enterSite(); break;
+    case 'go-menu': goToMenu(); break;
+    case 'show-section': showSection(el.dataset.arg); break;
+    case 'back-to-menu': backToMenu(); break;
+    case 'toggle-card': toggleCard(el); break;
+    case 'reveal-all-awards': revealAllAwards(); break;
+    case 'complete-mission': completeMission(el); break;
+    case 'show-final': showFinalScreen(); break;
+    case 'next-question': nextQuestion(); break;
+    case 'restart-quiz': initQuiz(); break;
+    case 'answer-quiz': answerQuiz(el, parseInt(el.dataset.idx,10)); break;
+    case 'reveal-award': revealNextAward(parseInt(el.dataset.idx,10)); break;
+  }
+});
+
+// ══════════════════════════════════════════════════════════════
+// SCREEN MANAGEMENT
+// ══════════════════════════════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(el){el.classList.add('active');window.scrollTo(0,0);}
+}
+
+function showSection(name){
+  const el = document.getElementById('section-'+name);
+  if(!el) return;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  window.scrollTo(0,0);
+  // Trigger section-specific init
+  if(name==='hof') initStats();
+  if(name==='quiz') initQuiz();
+  if(name==='awards') initAwards();
+  if(name==='years') initYears();
+  if(name==='unsaid') initUnsaid();
+  if(name==='secret') initSecret();
+}
+
+function backToMenu(){
+  showScreen('screen-menu');
+}
+
+// ══════════════════════════════════════════════════════════════
+// PARTICLES (confetti + hearts)
+// ══════════════════════════════════════════════════════════════
+const canvas = document.getElementById('particles-canvas');
+let ctx = null;
+try{ ctx = canvas.getContext('2d'); }catch(e){ ctx = null; }
+let particles = [];
+let animRunning = false;
+
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+function spawnParticles(count=60, types=['heart','star','circle']){
+  if(!ctx) return;
+  const colors = ['#f472b6','#c4b5fd','#fda4af','#fbbf24','#a855f7','#fb7185'];
+  const emojis = ['❤️','💕','✨','💫','🎀','💖'];
+  for(let i=0;i<count;i++){
+    const type = types[Math.floor(Math.random()*types.length)];
+    particles.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height*.4 - 20,
+      vx: (Math.random()-0.5)*3,
+      vy: Math.random()*2 + 1,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      size: Math.random()*8+4,
+      opacity: 1,
+      rotation: Math.random()*360,
+      rotSpeed: (Math.random()-0.5)*6,
+      type,
+      life: 1
+    });
+  }
+  if(!animRunning) animParticles();
+}
+
+function animParticles(){
+  if(particles.length===0){animRunning=false;return;}
+  animRunning=true;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles = particles.filter(p=>{
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.06;
+    p.rotation += p.rotSpeed;
+    p.opacity -= 0.008;
+    if(p.opacity<=0) return false;
+    ctx.save();
+    ctx.globalAlpha = p.opacity;
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rotation*Math.PI/180);
+    if(p.type==='circle'){
+      ctx.beginPath();
+      ctx.arc(0,0,p.size/2,0,Math.PI*2);
+      ctx.fillStyle=p.color;
+      ctx.fill();
+    } else if(p.type==='star'){
+      ctx.fillStyle=p.color;
+      drawStar(ctx,0,0,5,p.size/2,p.size/4);
+    } else {
+      // heart
+      ctx.fillStyle=p.color;
+      const s=p.size*.35;
+      ctx.beginPath();
+      ctx.moveTo(0,-s*.5);
+      ctx.bezierCurveTo(s,-(s*1.5),s*2,(s*.5),0,s*1.5);
+      ctx.bezierCurveTo(-s*2,(s*.5),-s,-(s*1.5),0,-s*.5);
+      ctx.fill();
+    }
+    ctx.restore();
+    return true;
+  });
+  requestAnimationFrame(animParticles);
+}
+
+function drawStar(ctx,cx,cy,spikes,outerR,innerR){
+  let rot = Math.PI/2*3, x=cx, y=cy;
+  const step = Math.PI/spikes;
+  ctx.beginPath();
+  ctx.moveTo(cx,cy-outerR);
+  for(let i=0;i<spikes;i++){
+    x=cx+Math.cos(rot)*outerR; y=cy+Math.sin(rot)*outerR; ctx.lineTo(x,y); rot+=step;
+    x=cx+Math.cos(rot)*innerR; y=cy+Math.sin(rot)*innerR; ctx.lineTo(x,y); rot+=step;
+  }
+  ctx.lineTo(cx,cy-outerR);
+  ctx.closePath();
+  ctx.fill();
+}
+
+// Float emoji from tap
+document.addEventListener('click',function(e){
+  if(e.target.tagName==='BUTTON') return;
+  const el=document.createElement('div');
+  el.className='float-el';
+  el.style.left=(e.clientX-12)+'px';
+  el.style.top=(e.clientY-12)+'px';
+  const emojis=['❤️','✨','🎀','💕','💫','🌸'];
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1600);
+});
+
+// ══════════════════════════════════════════════════════════════
+// OPENING → ENTER
+// ══════════════════════════════════════════════════════════════
+function enterSite(){
+  showScreen('screen-reveal');
+  startReveal();
+  try{ spawnParticles(50,['heart','circle','star']); }catch(e){}
+}
+
+// ══════════════════════════════════════════════════════════════
+// REVEAL SEQUENCE
+// ══════════════════════════════════════════════════════════════
+function anim(el,delay=0,classes='anim-fade-up'){
+  setTimeout(()=>{
+    el.classList.add(...classes.split(' '));
+    el.style.opacity='';
+  },delay);
+}
+
+function startReveal(){
+  const wait  = document.getElementById('reveal-wait');
+  const know  = document.getElementById('reveal-know');
+  const e1    = document.getElementById('reveal-emoji-1');
+  const main  = document.getElementById('reveal-main');
+  const e2    = document.getElementById('reveal-emoji-2');
+  const cont  = document.getElementById('reveal-continue');
+  anim(wait, 400,'anim-fade-up');
+  anim(know, 1400,'anim-fade-up');
+  setTimeout(()=>{
+    wait.style.opacity='0';
+    know.style.opacity='0';
+  },2800);
+  setTimeout(()=>{
+    e1.style.animation='popIn .5s ease forwards';
+    e1.style.opacity='1';
+  },3200);
+  setTimeout(()=>{
+    main.style.animation='popIn .6s ease forwards';
+    main.style.opacity='1';
+    spawnParticles(80,['heart','star','circle']);
+  },3800);
+  setTimeout(()=>{
+    e2.style.animation='popIn .45s ease forwards';
+    e2.style.opacity='1';
+  },4500);
+  setTimeout(()=>{
+    cont.style.animation='fadeIn .6s ease forwards';
+    cont.style.opacity='1';
+  },5400);
+}
+
+// ══════════════════════════════════════════════════════════════
+// MENU
+// ══════════════════════════════════════════════════════════════
+function goToMenu(){
+  showScreen('screen-menu');
+  spawnParticles(30,['heart','star']);
+}
+
+// ══════════════════════════════════════════════════════════════
+// SPECIAL CARDS TOGGLE
+// ══════════════════════════════════════════════════════════════
+function toggleCard(card){
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.special-card').forEach(c=>c.classList.remove('open'));
+  if(!wasOpen) {
+    card.classList.add('open');
+    spawnParticles(12,['heart','circle']);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// STATS ANIMATION
+// ══════════════════════════════════════════════════════════════
+let statsInited = false;
+function initStats(){
+  if(statsInited) return;
+  statsInited = true;
+  setTimeout(()=>{
+    const bars = [
+      {bar:'s1',val:'s1-val',pct:99.9},
+      {bar:'s2',val:'s2-val',pct:98.7},
+      {bar:'s3',val:'s3-val',pct:100},
+      {bar:'s4',val:'s4-val',pct:97},
+      {bar:'s5',val:'s5-val',pct:100},
+    ];
+    bars.forEach((b,i)=>{
+      setTimeout(()=>{
+        const barEl = document.getElementById(b.bar);
+        const valEl = document.getElementById(b.val);
+        if(barEl) barEl.style.width = b.pct+'%';
+        let count = 0;
+        const interval = setInterval(()=>{
+          count = Math.min(count+2, b.pct);
+          if(valEl) valEl.textContent = count.toFixed(count===100?0:1)+'%';
+          if(count>=b.pct) clearInterval(interval);
+        },18);
+      },i*200);
+    });
+  },300);
+}
+
+// ══════════════════════════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════════════════════════
+const quizData = [
+  {
+    q:"What is Harshuu's most legendary announcement at the worst possible time?",
+    opts:["I'm hungry 🍕","I'm bored 😐","Nini aa rahi hai 😴","I'm studying 📚"],
+    ans:2,
+    feedback:["Wrong bestie, hunger is secondary to nini.","Close, but boredom isn't her brand.","CERTIFIED CORRECT! 🏆 The words everyone dreads. 😂","HAHAHA okay you definitely don't know Harshuu."]
+  },
+  {
+    q:"What is Harshuu's TRUE planet of origin?",
+    opts:["Earth 🌍","Moon 🌙","Mars 🪐","She just lives in another dimension"],
+    ans:2,
+    feedback:["Incorrect. She visits Earth occasionally.","Wrong. The Moon is too close.","OFFICIALLY CORRECT! Interplanetary residency confirmed. 🪐😂","Okay this is also a valid answer actually... 😂"]
+  },
+  {
+    q:"What food is most deeply connected to Harshuraani's spiritual identity?",
+    opts:["Pizza 🍕","Chocolate 🍫","Momos 🥟","Tikhi chaat 🌶️"],
+    ans:2,
+    feedback:["No. Not even close.","Chocolates are important but not the spiritual food.","YES. MOMOS. THE ANSWER IS ALWAYS MOMOS. 🥟😂","The tikha taste is real but momos win."]
+  },
+  {
+    q:"What does Harshuu's face strongly resemble?",
+    opts:["A rasgulla","A ladoo 🍡","A gulab jamun","A perfectly normal human face"],
+    ans:1,
+    feedback:["Wrong round shape, right idea.","LADOO CERTIFIED! Sweet, round, adorable. 🍡😂","Good try but it's the wrong sweet.","😂 We're going with ladoo and that's final."]
+  },
+  {
+    q:"What is the official description of Harshuu's level of susti?",
+    opts:["Moderate","Concerning","Legendary 👑","Off the charts — science cannot measure it"],
+    ans:3,
+    feedback:["😂 No. Much worse than moderate.","Still an understatement.","Legendary is close but there's a better answer.","MAXIMUM. UNMEASURABLE. UNPRECEDENTED. 😂👑"]
+  },
+  {
+    q:"What unique academic department is named after Harshuu?",
+    opts:["The Department of Overthinking","The Pakistani Maths Department 🧮","The Institute of Nini Studies","The Bureau of Random Confusion"],
+    ans:1,
+    feedback:["Overthinking also qualifies her but wrong answer.","CORRECT! Nobel Prize in progress. 🧮😂","The Nini Studies is her OTHER department.","Also partially correct but wrong answer. 😂"]
+  },
+  {
+    q:"Complete this sentence: Harshuu has tikha taste but...",
+    opts:["also eats momos 🥟","mithhi boli 🎀","she'll roast you back","she never admits it"],
+    ans:1,
+    feedback:["Momos are separate from her taste paradox. 😂","THE CLASSIC PARADOX! Tikha taste × Mithhi boli. 🌶️🎀 Science cannot explain it.","She does but that's not the famous phrase.","True but not the iconic line."]
+  }
+];
+
+let quizState = { current:0, score:0, answered:false };
+
+function initQuiz(){
+  quizState = { current:0, score:0, answered:false };
+  renderQuiz();
+}
+
+function renderQuiz(){
+  const area = document.getElementById('quiz-area');
+  const fill = document.getElementById('quiz-progress-fill');
+  if(quizState.current >= quizData.length){
+    showQuizResult(area);
+    fill.style.width='100%';
+    return;
+  }
+  const q = quizData[quizState.current];
+  fill.style.width = ((quizState.current)/quizData.length*100)+'%';
+  area.innerHTML=`
+    <div class="quiz-q anim-fade-up">
+      <div class="quiz-q-num">Question ${quizState.current+1} of ${quizData.length}</div>
+      <div class="quiz-q-text">${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o,i)=>`<button class="quiz-opt" data-action="answer-quiz" data-idx="${i}">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="quiz-fb"></div>
+      <div class="quiz-nav" id="quiz-nav" style="display:none">
+        <button class="btn-sm" data-action="next-question">Next ➡️</button>
+      </div>
+    </div>
+  `;
+}
+
+function answerQuiz(btn,idx){
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const q = quizData[quizState.current];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(o=>o.classList.add('disabled'));
+  const fb = document.getElementById('quiz-fb');
+  const nav = document.getElementById('quiz-nav');
+  if(idx===q.ans){
+    btn.classList.add('correct');
+    quizState.score++;
+    fb.className='quiz-feedback fb-correct show';
+    fb.textContent='✅ '+q.feedback[idx];
+    spawnParticles(20,['heart','star']);
+  } else {
+    btn.classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    fb.className='quiz-feedback fb-wrong show';
+    fb.textContent='❌ '+q.feedback[idx];
+  }
+  nav.style.display='flex';
+}
+
+function nextQuestion(){
+  quizState.current++;
+  quizState.answered=false;
+  renderQuiz();
+}
+
+function showQuizResult(area){
+  const pct = Math.round(quizState.score/quizData.length*100);
+  let emoji,label,msg;
+  if(pct===100){emoji='🏆';label='CERTIFIED HARSHUU EXPERT';msg="100% correct. You know this woman too well. Slightly concerning. 😂❤️"}
+  else if(pct>=80){emoji='🥳';label='IMPRESSIVE HARSHUU KNOWLEDGE';msg="Strong knowledge of the Harshuraani species. She'd be proud. Maybe. 😂"}
+  else if(pct>=60){emoji='😅';label='NEEDS MORE RESEARCH';msg="More training required. Watch more nini announcements. 😭"}
+  else if(pct>=40){emoji='😬';label='WHO ARE YOU EVEN?';msg="You clearly need to spend more time with Harshuu. 😂"}
+  else{emoji='💀';label='FAILED THE VIBE CHECK';msg="How. HOW. 😂 Please go study Harshuu lore immediately."}
+  area.innerHTML=`
+    <div class="quiz-result">
+      <span class="quiz-result-emoji">${emoji}</span>
+      <div class="quiz-result-score">${quizState.score}/${quizData.length}</div>
+      <div class="quiz-result-label">${label} 😂</div>
+      <div class="quiz-result-msg">${msg}</div>
+      <button class="btn-sm" style="margin-top:18px" data-action="restart-quiz">Play Again 🔄</button>
+    </div>
+  `;
+  if(pct>=80) spawnParticles(60,['heart','star','circle']);
+}
+
+// ══════════════════════════════════════════════════════════════
+// AWARDS
+// ══════════════════════════════════════════════════════════════
+const awardsData = [
+  {medal:'🏆',title:'LIFETIME ACHIEVEMENT IN SUSTI',desc:'For decades of unmatched, pioneering, record-breaking susti. An inspiration to lazy people everywhere.',cls:''},
+  {medal:'🥇',title:'EXCELLENCE IN NINI MANAGEMENT',desc:'For consistent, world-class expertise in the art of announcing nini at the most inconvenient possible moments.',cls:''},
+  {medal:'🥟',title:'OUTSTANDING CONTRIBUTION TO MOMOS',desc:'For services to the momos industry that can never be fully repaid. A true champion.',cls:''},
+  {medal:'🪐',title:'BEST MARS RESIDENT AWARD',desc:'For successfully maintaining an active social life despite being located on a different planet.',cls:''},
+  {medal:'🌶️',title:'EXCELLENCE IN TIKHA TASTE',desc:'For managing to have the spiciest food preferences while keeping the sweetest possible boli. A paradox. A legend.',cls:''},
+  {medal:'😂',title:'OUTSTANDING ACHIEVEMENT IN PAGALPANTI',desc:'For consistently confusing everyone around her while remaining completely unbothered. A gift to the world.',cls:''},
+  {medal:'🎀',title:'CUTEST VOICE AWARD',desc:'For having one of the most objectively cute voices ever recorded. Scientists are still studying it.',cls:''},
+  {medal:'🍡',title:'OFFICIAL LADOO FACE CERTIFICATION',desc:'Sweet. Round. Impossible to argue with. The face that won every debate without saying a word.',cls:''},
+  {medal:'❤️',title:'BEST FRIEND AWARD',desc:'For being someone whose presence, efforts, care, laughter and friendship have genuinely made the last three years better. This one is real. This one always will be.',cls:'award-special'},
+];
+
+let awardsInited = false;
+let awardsRevealed = 0;
+
+function initAwards(){
+  if(awardsInited) return;
+  awardsInited = true;
+  const list = document.getElementById('awards-list');
+  list.innerHTML = awardsData.map((a,i)=>`
+    <div class="award-card ${a.cls}" id="award-${i}" data-action="reveal-award" data-idx="${i}">
+      <div class="award-medal">${a.medal}</div>
+      <div class="award-title">${a.title}</div>
+      <div class="award-desc" style="display:none">${a.desc}</div>
+      <div class="award-reveal-btn">Tap to reveal 🎉</div>
+    </div>
+  `).join('');
+  // Auto-reveal first one after a moment
+  setTimeout(()=>revealNextAward(0), 500);
+}
+
+function revealNextAward(idx){
+  const card = document.getElementById('award-'+idx);
+  if(!card || card.classList.contains('revealed-desc')) return;
+  card.classList.add('revealed','revealed-desc');
+  card.querySelector('.award-desc').style.display='block';
+  card.querySelector('.award-reveal-btn').style.display='none';
+  if(idx===awardsData.length-1){
+    spawnParticles(70,['heart','star','circle']);
+    document.getElementById('reveal-all-btn').style.display='none';
+  } else {
+    spawnParticles(15,['star','circle']);
+    // Auto-reveal next
+    setTimeout(()=>{
+      const next = document.getElementById('award-'+(idx+1));
+      if(next && !next.classList.contains('revealed')){
+        next.classList.add('revealed');
+      }
+    },400);
+  }
+}
+
+function revealAllAwards(){
+  awardsData.forEach((_,i)=>{
+    setTimeout(()=>revealNextAward(i),i*200);
+  });
+  document.getElementById('reveal-all-btn').style.display='none';
+}
+
+// ══════════════════════════════════════════════════════════════
+// 3 YEARS — ANIMATE LINES
+// ══════════════════════════════════════════════════════════════
+let yearsInited = false;
+function initYears(){
+  if(yearsInited) return;
+  yearsInited = true;
+  const lines = document.querySelectorAll('.years-line,.years-still-here');
+  lines.forEach((el,i)=>{
+    setTimeout(()=>{
+      el.style.animation=`fadeUp .5s ease forwards`;
+      el.style.opacity='1';
+    }, i*350 + 200);
+  });
+  const cards = document.querySelectorAll('.years-card');
+  cards.forEach((el,i)=>{
+    setTimeout(()=>{
+      el.style.animation=`fadeUp .55s ease forwards`;
+      el.style.opacity='1';
+    }, lines.length*350 + i*400 + 400);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// MISSIONS
+// ══════════════════════════════════════════════════════════════
+let completedMissions = 0;
+function completeMission(item){
+  if(item.classList.contains('done')) return;
+  item.classList.add('done');
+  item.querySelector('.mission-check').textContent = '✓';
+  completedMissions++;
+  spawnParticles(8,['heart','circle']);
+  if(completedMissions >= 5){
+    document.getElementById('mission-status').classList.add('show');
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// UNSAID — SCROLL REVEAL
+// ══════════════════════════════════════════════════════════════
+let unsaidInited=false;
+function initUnsaid(){
+  if(unsaidInited) return;
+  unsaidInited=true;
+  const cards = document.querySelectorAll('.unsaid-card');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  },{threshold:.15});
+  cards.forEach(c=>obs.observe(c));
+}
+
+// ══════════════════════════════════════════════════════════════
+// SECRET — PARAGRAPH REVEAL
+// ══════════════════════════════════════════════════════════════
+let secretInited=false;
+function initSecret(){
+  if(secretInited) return;
+  secretInited=true;
+  for(let i=1;i<=7;i++){
+    const el = document.getElementById('sp'+i);
+    if(el){
+      setTimeout(()=>{
+        el.style.animation='fadeUp .6s ease forwards';
+        el.style.opacity='1';
+      }, i*350 + 200);
+    }
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// FINAL SCREEN
+// ══════════════════════════════════════════════════════════════
+function showFinalScreen(){
+  showScreen('screen-final');
+  spawnParticles(100,['heart','star','circle']);
+  setTimeout(()=>spawnParticles(80,['heart','star']),2000);
+  setTimeout(()=>spawnParticles(60,['heart','circle']),4000);
+}
+
+// ══════════════════════════════════════════════════════════════
+// STAR DECORATIONS - sprinkle some in opening
+// ══════════════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded',()=>{
+  // Apply initial animations to menu cards
+  document.querySelectorAll('.menu-card').forEach((c,i)=>{
+    c.style.opacity='0';
+    c.style.transform='translateY(20px)';
+    c.style.transition='opacity .4s ease, transform .4s ease';
+    setTimeout(()=>{c.style.opacity='1';c.style.transform='translateY(0)';}, i*80+200);
+  });
+  // Ensure award cards have initial reveal class for first visible
+  document.querySelectorAll('.award-card').forEach(c=>{
+    c.classList.add('revealed');
+    c.style.opacity='0';
+    c.style.transform='translateY(20px)';
+  });
+});
+
+// Re-animate menu when shown
+const menuObs = new MutationObserver(()=>{
+  if(document.getElementById('screen-menu').classList.contains('active')){
+    document.querySelectorAll('.menu-card').forEach((c,i)=>{
+      c.style.opacity='0';
+      c.style.transform='translateY(20px)';
+      setTimeout(()=>{c.style.opacity='1';c.style.transform='translateY(0)';},i*60+100);
+    });
+  }
+});
+menuObs.observe(document.getElementById('screen-menu'),{attributeFilter:['class']});
+</script>
+</body>
+</html>
